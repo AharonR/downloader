@@ -23,7 +23,21 @@
 #   RUSTSEC-2024-0370: proc-macro-error unmaintained (via gtk3-macros)
 #   RUSTSEC-2025-0057: fxhash unmaintained (via selectors/kuchikiki in tauri-utils)
 #   RUSTSEC-2025-0075..0100: unic-* unmaintained (via urlpattern in tauri-utils)
+#
+# Unmaintained warnings with no patched release (warning-only, no CVE). Our CI runs
+# `cargo audit --deny warnings`, so each one must be listed here to pass.
+#   RUSTSEC-2026-0543: chrono unmaintained (via serde_with feature in tauri-utils)
+#   RUSTSEC-2026-0441: pin-utils unmaintained (via hyper in reqwest, used by core and CLI).
+#     Not Tauri-specific. Revisit when hyper drops it.
+#   RUSTSEC-2026-0371: zbus_names unmaintained (via zbus in tauri-plugin-opener)
+#   RUSTSEC-2026-0370: zvariant unmaintained (via zbus in tauri-plugin-opener)
+#   RUSTSEC-2026-0372: zvariant_derive unmaintained (via zvariant in tauri-plugin-opener)
 ignore = [
+  "RUSTSEC-2026-0543",
+  "RUSTSEC-2026-0441",
+  "RUSTSEC-2026-0371",
+  "RUSTSEC-2026-0370",
+  "RUSTSEC-2026-0372",
   "RUSTSEC-2023-0071",
   "RUSTSEC-2025-0119",
   "RUSTSEC-2026-0097",

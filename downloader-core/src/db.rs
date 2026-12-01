@@ -135,9 +135,13 @@ impl Database {
             .await?;
 
         // Set busy timeout to avoid immediate lock errors
-        sqlx::query(&format!("PRAGMA busy_timeout={}", options.busy_timeout_ms))
-            .execute(&pool)
-            .await?;
+        // Safe: busy_timeout_ms is a u32, so the interpolated value cannot inject SQL.
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "PRAGMA busy_timeout={}",
+            options.busy_timeout_ms
+        )))
+        .execute(&pool)
+        .await?;
 
         // Run migrations
         sqlx::migrate!("./migrations").run(&pool).await?;
